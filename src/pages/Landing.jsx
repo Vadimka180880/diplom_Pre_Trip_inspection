@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Shield } from 'lucide-react';
 
+import LanguageSelector from '../components/shared/LanguageSelector';
 import { Button } from '../components/ui/button';
 import { useI18n } from '../lib/i18n.jsx';
 
@@ -19,11 +20,15 @@ export default function Landing() {
             <span className="text-lg font-bold">{t('appName')}</span>
           </div>
 
-          <Link to="/login">
-            <Button variant="ghost" size="sm">
-              {t('login')}
-            </Button>
-          </Link>
+          <div className="flex items-center gap-2">
+            <LanguageSelector />
+
+            <Link to="/login">
+              <Button variant="ghost" size="sm">
+                {t('login')}
+              </Button>
+            </Link>
+          </div>
         </div>
       </header>
 
